@@ -47,12 +47,16 @@ it('can create commission entry', function () {
         'customer_user_id' => $user->id,
         'order_id' => 1,
         'order_item_id' => 1,
-        'amount' => 5000,
         'rate' => 10,
+        'gross_amount' => 50000,
+        'cost_amount' => 30000,
+        'discount_amount' => 0,
+        'gross_profit' => 20000,
+        'commission_amount' => 5000,
         'status' => 'on_hold',
     ]);
 
     expect($ledger)->toBeInstanceOf(CommissionLedger::class);
-    expect((int) $ledger->amount)->toEqual(5000);
+    expect((int) $ledger->commission_amount)->toEqual(5000);
     expect($ledger->status)->toEqual('on_hold');
 });

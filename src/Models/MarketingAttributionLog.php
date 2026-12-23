@@ -12,7 +12,7 @@ class MarketingAttributionLog extends Model
 {
     use SoftDeletes;
 
-    protected $table;
+    protected $table = 'marketing_attribution_logs';
 
     public const ACTION_ATTRIBUTE = 'attribute';
     public const ACTION_TRANSFER = 'transfer';

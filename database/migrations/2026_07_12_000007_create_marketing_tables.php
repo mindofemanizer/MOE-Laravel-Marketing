@@ -19,16 +19,20 @@ return new class extends Migration
             // (mis. commerce_orders untuk KiosKit, bookings untuk HomeDevSystem).
             $table->ulid('order_id')->nullable();
             $table->ulid('order_item_id')->nullable();
-            $table->decimal('amount', 15, 2);
+            // Breakdown komisi: gross - cost - discount = gross_profit; commission = gross_profit * rate.
             $table->decimal('rate', 5, 2);
+            $table->decimal('gross_amount', 15, 2)->default(0);
+            $table->decimal('cost_amount', 15, 2)->default(0);
+            $table->decimal('discount_amount', 15, 2)->default(0);
+            $table->decimal('gross_profit', 15, 2)->default(0);
+            $table->decimal('commission_amount', 15, 2);
             $table->string('status', 50)->default('on_hold');
-            $table->timestamp('release_due_at')->nullable();
+            $table->timestamp('recognized_at')->nullable();
+            $table->timestamp('hold_release_at')->nullable();
             $table->timestamp('released_at')->nullable();
             $table->timestamp('reversed_at')->nullable();
-            $table->text('reversal_reason')->nullable();
-            $table->text('notes')->nullable();
+            $table->json('meta')->nullable();
             $table->timestamps();
-            $table->softDeletes();
 
             $table->index(['marketing_user_id', 'status']);
             $table->index(['order_id', 'status']);

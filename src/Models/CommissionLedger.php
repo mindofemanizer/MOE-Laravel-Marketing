@@ -7,9 +7,30 @@ namespace Moe\Marketing\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property int $id
+ * @property string $marketing_user_id
+ * @property string|null $customer_user_id
+ * @property string $order_id
+ * @property string|null $order_item_id
+ * @property string $rate
+ * @property string|null $gross_amount
+ * @property string|null $cost_amount
+ * @property string|null $discount_amount
+ * @property string|null $gross_profit
+ * @property string $commission_amount
+ * @property string $status
+ * @property \Illuminate\Support\Carbon|null $recognized_at
+ * @property \Illuminate\Support\Carbon|null $hold_release_at
+ * @property \Illuminate\Support\Carbon|null $released_at
+ * @property \Illuminate\Support\Carbon|null $reversed_at
+ * @property array|null $meta
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ */
 class CommissionLedger extends Model
 {
-    protected $table;
+    protected $table = 'marketing_commission_ledger';
 
     public const STATUS_ON_HOLD = 'on_hold';
     public const STATUS_RELEASED = 'released';
@@ -28,7 +49,6 @@ class CommissionLedger extends Model
         'customer_user_id',
         'order_id',
         'order_item_id',
-        'amount',
         'rate',
         'gross_amount',
         'cost_amount',
@@ -60,7 +80,7 @@ class CommissionLedger extends Model
     public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
-        $this->table = config('marketing.tables.commission_ledger', 'commission_ledger');
+        $this->table = config('marketing.tables.commission_ledger', 'marketing_commission_ledger');
     }
 
     public function marketingUser(): BelongsTo

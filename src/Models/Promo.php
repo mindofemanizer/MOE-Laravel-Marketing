@@ -14,7 +14,7 @@ class Promo extends Model implements PromoInterface
 {
     use SoftDeletes;
 
-    protected $table;
+    protected $table = 'promos';
 
     public const TYPE_PERCENTAGE = 'percentage';
     public const TYPE_NOMINAL = 'nominal';

@@ -33,7 +33,7 @@ class PromoService extends BaseService
         if ($subtotal < $promo->minimum_order) {
             return [
                 'valid' => false,
-                'message' => 'Minimal belanja Rp ' . number_format($promo->minimum_order, 0, ',', '.') . ' untuk menggunakan kode ini.',
+                'message' => 'Minimal belanja Rp ' . number_format((float) $promo->minimum_order, 0, ',', '.') . ' untuk menggunakan kode ini.',
                 'discount' => 0,
             ];
         }

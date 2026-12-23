@@ -204,9 +204,9 @@ class CommissionService extends BaseService
         return CommissionLedger::where('order_id', $order->id)->exists();
     }
 
-    protected function marketingWallet(int $marketingUserId): Wallet
+    protected function marketingWallet(string $marketingUserId): Wallet
     {
-        $userModel = config('marketing.models.user', User::class);
+        $userModel = config('marketing.models.user', config('auth.providers.users.model', 'App\\Models\\User'));
         $walletableType = $userModel;
 
         return Wallet::query()
@@ -218,7 +218,7 @@ class CommissionService extends BaseService
             );
     }
 
-    protected function debitMarketingWallet(int $marketingUserId, float $amount, string $description): void
+    protected function debitMarketingWallet(string $marketingUserId, float $amount, string $description): void
     {
         $wallet = $this->marketingWallet($marketingUserId);
 

@@ -12,7 +12,7 @@ class PromoUsage extends Model
 {
     use SoftDeletes;
 
-    protected $table;
+    protected $table = 'promo_usages';
 
     protected $fillable = [
         'promo_id',
