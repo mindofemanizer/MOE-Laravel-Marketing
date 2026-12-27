@@ -25,7 +25,8 @@
     "require": {
         "php": "^8.3",
         "illuminate/support": "^11.0 || ^12.0 || ^13.0",
-        "moe/laravel-core": "^1.0.0"
+        "moe/laravel-core": "^1.0.0",
+        "moe/laravel-finance": "^1.1.0"
     },
     "require-dev": {
         "orchestra/testbench": "^9.0 || ^10.0 || ^11.0",
@@ -49,6 +50,10 @@
         {
             "type": "vcs",
             "url": "https://github.com/mindofemanizer/MOE-Laravel-Core"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/mindofemanizer/MOE-Laravel-Finance"
         }
     ],
     "extra": {

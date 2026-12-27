@@ -28,8 +28,6 @@ return [
 
         'commission_ledger' => 'marketing_commission_ledger',
 
-        'attribution_logs' => 'marketing_attribution_logs',
-
         'promos' => 'promos',
 
         'promo_usages' => 'promo_usages',

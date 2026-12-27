@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Moe\Core\Base\BaseService;
-use Moe\Finance\Models\Wallet;
+use Moe\Finance\Contracts\WalletManagerInterface;
+use Moe\Finance\Contracts\WalletProviderInterface;
 use Moe\Marketing\Models\CommissionLedger;
 
 class CommissionService extends BaseService
@@ -204,24 +205,25 @@ class CommissionService extends BaseService
         return CommissionLedger::where('order_id', $order->id)->exists();
     }
 
-    protected function marketingWallet(string $marketingUserId): Wallet
+    protected function marketingOwner(string $marketingUserId): Model
     {
         $userModel = config('marketing.models.user', config('auth.providers.users.model', 'App\\Models\\User'));
-        $walletableType = $userModel;
 
-        return Wallet::query()
-            ->where('walletable_type', $walletableType)
-            ->where('walletable_id', $marketingUserId)
-            ->firstOrCreate(
-                ['walletable_type' => $walletableType, 'walletable_id' => $marketingUserId],
-                ['balance' => 0, 'currency' => config('finance.currency', 'IDR')]
-            );
+        return $userModel::query()->findOrFail($marketingUserId);
+    }
+
+    protected function marketingWallet(string $marketingUserId): WalletProviderInterface
+    {
+        return app(WalletManagerInterface::class)->walletFor($this->marketingOwner($marketingUserId));
     }
 
     protected function debitMarketingWallet(string $marketingUserId, float $amount, string $description): void
     {
-        $wallet = $this->marketingWallet($marketingUserId);
-
-        $wallet->debit($amount, 'commission_reversal', $description, allowNegative: true);
+        app(WalletManagerInterface::class)->debitAllowNegative(
+            $this->marketingOwner($marketingUserId),
+            $amount,
+            'commission_reversal',
+            $description,
+        );
     }
 }

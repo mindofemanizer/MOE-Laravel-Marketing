@@ -5,7 +5,7 @@ Marketing module for MOE ecosystem â€” Commission, Referral, Attribution, P
 ## Installation
 
 ```bash
-composer require moe/laravel-marketing:dev-main
+composer require moe/laravel-marketing:^2.0
 php artisan vendor:publish --provider="Moe\Marketing\MarketingServiceProvider" --tag="marketing-config"
 php artisan vendor:publish --provider="Moe\Marketing\MarketingServiceProvider" --tag="marketing-migrations"
 php artisan migrate
@@ -17,10 +17,13 @@ php artisan migrate
 
 | Model | Table | Description |
 |-------|-------|-------------|
-| `CommissionLedger` | `commission_ledger` | Commission tracking (on_hold/released/reversed) |
-| `MarketingAttributionLog` | `marketing_attribution_logs` | Audit log attribution |
+| `CommissionLedger` | `marketing_commission_ledger` | Commission tracking (on_hold/released/reversed) |
 | `Promo` | `promos` | Promo/discount codes |
 | `PromoUsage` | `promo_usages` | Promo usage records |
+
+> Attribution audit logs are host-owned. `ReferralService` dispatches
+> `AttributionAssigned` and `AttributionTransferred` events so the host app can
+> persist them with its own model/schema (e.g. `App\Models\MarketingAttributionLog`).
 
 ### Services
 
@@ -103,11 +106,11 @@ return [
 
 ## Requirements
 
-- PHP ^8.2
-- Laravel ^12.0|^13.0
+- PHP ^8.3
+- Laravel ^11.0|^12.0|^13.0
 - `moe/laravel-core`
-- `moe/laravel-finance`
-- `moe/laravel-commerce`
+- `moe/laravel-finance` ^1.1 (wallet contract)
+- `moe/laravel-commerce` (optional, suggested for order events)
 
 ## License
 

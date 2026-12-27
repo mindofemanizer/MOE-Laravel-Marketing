@@ -9,6 +9,7 @@ class TestCase extends Orchestra
     protected function getPackageProviders($app)
     {
         return [
+            \Moe\Finance\FinanceServiceProvider::class,
             \Moe\Marketing\MarketingServiceProvider::class,
         ];
     }
@@ -34,6 +35,12 @@ class TestCase extends Orchestra
                 $table->string('name');
                 $table->string('email')->unique();
                 $table->string('password');
+                $table->string('role')->default('customer');
+                $table->boolean('is_active')->default(true);
+                $table->string('referral_slug')->nullable();
+                $table->unsignedBigInteger('referred_by_user_id')->nullable();
+                $table->string('attribution_source')->nullable();
+                $table->timestamp('attributed_at')->nullable();
                 $table->timestamps();
             });
         }
@@ -53,5 +60,12 @@ class TestCase extends Orchestra
         }
 
         $this->loadMigrationsFrom(__DIR__ . '/../database/migrations');
+
+        $financeMigrations = dirname(
+            (new \ReflectionClass(\Moe\Finance\FinanceServiceProvider::class))->getFileName(),
+            2
+        ) . '/database/migrations';
+
+        $this->loadMigrationsFrom($financeMigrations);
     }
 }

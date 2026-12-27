@@ -7,7 +7,8 @@ namespace Moe\Marketing\Services;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cookie;
 use Moe\Core\Base\BaseService;
-use Moe\Marketing\Models\MarketingAttributionLog;
+use Moe\Marketing\Events\AttributionAssigned;
+use Moe\Marketing\Events\AttributionTransferred;
 
 class ReferralService extends BaseService
 {
@@ -71,13 +72,12 @@ class ReferralService extends BaseService
             'attributed_at' => now(),
         ]);
 
-        MarketingAttributionLog::create([
-            'customer_user_id' => $customerUserId,
-            'to_marketing_user_id' => $marketingUserId,
-            'action' => MarketingAttributionLog::ACTION_ATTRIBUTE,
-            'source' => $source,
-            'performed_by' => auth()->id(),
-        ]);
+        event(new AttributionAssigned(
+            customerUserId: $customerUserId,
+            marketingUserId: $marketingUserId,
+            source: $source,
+            performedBy: auth()->id(),
+        ));
 
         return true;
     }
@@ -102,15 +102,13 @@ class ReferralService extends BaseService
             'attributed_at' => now(),
         ]);
 
-        MarketingAttributionLog::create([
-            'customer_user_id' => $customerUserId,
-            'from_marketing_user_id' => $oldMarketingId,
-            'to_marketing_user_id' => $newMarketingUserId,
-            'action' => MarketingAttributionLog::ACTION_TRANSFER,
-            'source' => 'manual',
-            'performed_by' => auth()->id(),
-            'notes' => $notes,
-        ]);
+        event(new AttributionTransferred(
+            customerUserId: $customerUserId,
+            fromMarketingUserId: $oldMarketingId,
+            toMarketingUserId: $newMarketingUserId,
+            performedBy: auth()->id(),
+            notes: $notes,
+        ));
     }
 
     /**

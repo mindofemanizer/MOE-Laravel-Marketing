@@ -25,4 +25,3 @@ parameters:
             path: src/Services/CommissionService.php
         # Optional integration with sibling MOE packages (soft deps via events/helpers).
         - '#Moe\\Commerce\\Events\\OrderStatusChanged#'
-        - '#Moe\\Finance\\Models\\Wallet#'

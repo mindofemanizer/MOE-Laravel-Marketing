@@ -39,24 +39,13 @@ return new class extends Migration
         });
         }
 
-        // The following tables are owned by the host application (KiosKit),
-        // which already implements attribution, promos and promo usages.
-        // Only create them when absent (idempotent for monolith setups).
-        if (!Schema::hasTable('marketing_attribution_logs')) {
-            Schema::create('marketing_attribution_logs', function (Blueprint $table) {
-                $table->id();
-            $table->foreignUlid('customer_user_id')->constrained('users')->restrictOnDelete();
-            $table->foreignUlid('from_marketing_user_id')->nullable()->constrained('users')->nullOnDelete();
-            $table->foreignUlid('to_marketing_user_id')->nullable()->constrained('users')->nullOnDelete();
-            $table->string('action', 50);
-            $table->string('source', 50)->nullable();
-            $table->ulid('performed_by')->nullable();
-                $table->text('notes')->nullable();
-                $table->timestamps();
-                $table->softDeletes();
-            });
-        }
-
+        // Promo tables may already be owned by the host application (e.g. KiosKit),
+        // which implements its own promos and promo usages. Only create them when
+        // absent (idempotent for monolith setups).
+        //
+        // Attribution audit logs are host-owned: this package no longer creates a
+        // `marketing_attribution_logs` table. ReferralService dispatches
+        // AttributionAssigned / AttributionTransferred events instead.
         if (!Schema::hasTable('promos')) {
             Schema::create('promos', function (Blueprint $table) {
                 $table->id();
@@ -100,9 +89,6 @@ return new class extends Migration
         }
         if (Schema::hasTable('promos')) {
             Schema::dropIfExists('promos');
-        }
-        if (Schema::hasTable('marketing_attribution_logs')) {
-            Schema::dropIfExists('marketing_attribution_logs');
         }
         Schema::dropIfExists('marketing_commission_ledger');
     }
