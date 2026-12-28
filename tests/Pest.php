@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 use Moe\Marketing\Tests\TestCase;
 
