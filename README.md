@@ -1,6 +1,6 @@
-﻿# MOE-Laravel-Marketing
+# MOE-Laravel-Marketing
 
-Marketing module for MOE ecosystem â€” Commission, Referral, Attribution, Promo.
+Marketing module for MOE ecosystem — Commission, Referral, Attribution, Promo.
 
 ## Installation
 
